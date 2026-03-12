@@ -31,9 +31,21 @@ export const PreWrapper = styled.div`
 export const PreNameMobile = styled.pre`
   margin-top: 0.5rem;
   margin-bottom: 1.5rem;
+  font-size: 0.6rem;
+  line-height: 0.7rem;
 
   @media (min-width: 550px) {
     display: none;
+  }
+
+  @media (max-width: 400px) {
+    font-size: 0.5rem;
+    line-height: 0.6rem;
+  }
+
+  @media (max-width: 350px) {
+    font-size: 0.45rem;
+    line-height: 0.55rem;
   }
 `;
 

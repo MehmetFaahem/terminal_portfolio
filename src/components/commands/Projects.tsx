@@ -1,9 +1,5 @@
 import { useContext, useEffect } from "react";
-import {
-  checkRedirect,
-  getCurrentCmdArry,
-  isArgInvalid,
-} from "../../utils/funcs";
+import { getCurrentCmdArry } from "../../utils/funcs";
 import {
   ProjectContainer,
   ProjectDesc,
@@ -11,7 +7,7 @@ import {
   ProjectTitle,
 } from "../styles/Projects.styled";
 import { termContext } from "../Terminal";
-import Usage from "../Usage";
+import { UsageDiv } from "../styles/Output.styled";
 
 const Projects: React.FC = () => {
   const { arg, history, rerender } = useContext(termContext);
@@ -21,34 +17,86 @@ const Projects: React.FC = () => {
 
   /* ===== check current command is redirect ===== */
   useEffect(() => {
-    if (checkRedirect(rerender, currentCommand, "projects")) {
-      projects.forEach(({ id, url }) => {
-        id === parseInt(arg[1]) && window.open(url, "_blank");
-      });
+    if (
+      rerender &&
+      currentCommand[0] === "projects" &&
+      currentCommand.length > 1 &&
+      currentCommand.length < 4
+    ) {
+      const action = currentCommand[1]?.toLowerCase();
+      const projectId = parseInt(currentCommand[2]);
+
+      if ((action === "live" || action === "github") && !isNaN(projectId)) {
+        projects.forEach(project => {
+          if (project.id === projectId) {
+            if (action === "live") {
+              // Try to open live, fallback to github if not available
+              if (project.liveUrl) {
+                window.open(project.liveUrl, "_blank");
+              } else if (project.githubUrl) {
+                window.open(project.githubUrl, "_blank");
+              }
+            } else if (action === "github") {
+              // Try to open github, fallback to live if not available
+              if (project.githubUrl) {
+                window.open(project.githubUrl, "_blank");
+              } else if (project.liveUrl) {
+                window.open(project.liveUrl, "_blank");
+              }
+            }
+          }
+        });
+      }
     }
   }, [arg, rerender, currentCommand]);
 
   /* ===== check arg is valid ===== */
-  const checkArg = () =>
-    isArgInvalid(arg, "go", ["1", "2", "3", "4"]) ? (
-      <Usage cmd="projects" />
-    ) : null;
+  const checkArg = () => {
+    const validProjectIds = ["1", "2", "3", "4", "5"];
+    const validActions = ["live", "github"];
 
-  return arg.length > 0 || arg.length > 2 ? (
+    if (arg.length === 0) return null;
+
+    if (
+      arg.length === 2 &&
+      validActions.includes(arg[0]?.toLowerCase()) &&
+      validProjectIds.includes(arg[1])
+    ) {
+      return null;
+    }
+
+    return (
+      <UsageDiv data-testid="projects-invalid-arg">
+        Usage: projects [live|github] &#60;project-no&#62; <br />
+        eg: projects live 2 <br />
+        eg: projects github 3
+      </UsageDiv>
+    );
+  };
+
+  return arg.length > 0 ? (
     checkArg()
   ) : (
     <div data-testid="projects">
       <ProjectsIntro>
-        “Talk is cheap. Show me the code”? I got you. <br />
-        Here are some of my projects you shouldn't misss
+        "Talk is cheap. Show me the code"? I got you. <br />
+        Here are some of my featured projects
       </ProjectsIntro>
-      {projects.map(({ id, title, desc }) => (
+      {projects.map(({ id, title, desc, liveUrl, githubUrl }) => (
         <ProjectContainer key={id}>
-          <ProjectTitle>{`${id}. ${title}`}</ProjectTitle>
+          <ProjectTitle>
+            {`${id}. ${title}`}
+            {liveUrl && " [Live]"}
+            {githubUrl && " [GitHub]"}
+          </ProjectTitle>
           <ProjectDesc>{desc}</ProjectDesc>
         </ProjectContainer>
       ))}
-      <Usage cmd="projects" marginY />
+      <UsageDiv style={{ marginTop: "1rem" }}>
+        Usage: projects [live|github] &#60;project-no&#62; <br />
+        eg: projects live 2 - Open live demo <br />
+        eg: projects github 3 - Open GitHub repo
+      </UsageDiv>
     </div>
   );
 };
@@ -56,27 +104,38 @@ const Projects: React.FC = () => {
 const projects = [
   {
     id: 1,
-    title: "Sat Naing's Blog",
-    desc: "My personal blog where I can write down my thoughts and experiences.",
-    url: "https://satnaing.dev/blog/",
+    title: "NeuroSync (Lightweight RAG System)",
+    desc: "A Next.js RAG platform featuring PDF ingestion, hybrid memory storage, and multi-model AI orchestration for contextual document querying.",
+    liveUrl: "https://neuro-sync-theta.vercel.app/",
+    githubUrl: null,
   },
   {
     id: 2,
-    title: "Haru Fashion",
-    desc: "An ecommerce web application where users can browse various products and make purchases.",
-    url: "https://haru-fashion.vercel.app/",
+    title: "AI Content Generator Tool",
+    desc: "AI-driven text and image generation platform using Next.js, TailwindCSS, Prisma, Cloudflare, and OpenAI API.",
+    liveUrl: "https://genooai.vercel.app/",
+    githubUrl: "https://github.com/MehmetFaahem/Genwri",
   },
   {
     id: 3,
-    title: "Haru API",
-    desc: "A RESTful API developed for the Haru fashion ecommerce project.",
-    url: "https://satnaing.github.io/haru-api/",
+    title: "Real-time Ride Sharing Platform (Sohojatra)",
+    desc: "Modern location-based sharing platform with React, TypeScript, and Vite, incorporating real-time features and interactive map functionality.",
+    liveUrl: "https://www.sohojatra.com/",
+    githubUrl: "https://github.com/MehmetFaahem/coshare",
   },
   {
     id: 4,
-    title: "AstroPaper Blog Theme",
-    desc: "A minimal, accessible and SEO-friendly Astro blog theme.",
-    url: "https://astro-paper.pages.dev/",
+    title: "Advanced Admin Panel",
+    desc: "Comprehensive admin dashboard enabling seamless data management and improved administrative workflows.",
+    liveUrl: "https://bilashi.vercel.app/admin/dashboard",
+    githubUrl: "https://github.com/MehmetFaahem/bilash",
+  },
+  {
+    id: 5,
+    title: "E-Commerce Backend",
+    desc: "Scalable e-commerce backend with Nest.js and MongoDB, supporting seamless order processing.",
+    liveUrl: null,
+    githubUrl: "https://github.com/MehmetFaahem/medi-backend",
   },
 ];
 

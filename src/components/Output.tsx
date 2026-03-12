@@ -3,14 +3,20 @@ import Clear from "./commands/Clear";
 import Echo from "./commands/Echo";
 import Education from "./commands/Education";
 import Email from "./commands/Email";
+import Experience from "./commands/Experience";
 import GeneralOutput from "./commands/GeneralOutput";
-import Gui from "./commands/Gui";
+import Github from "./commands/Github";
 import Help from "./commands/Help";
 import Welcome from "./commands/Welcome";
 import History from "./commands/History";
+import Linkedin from "./commands/Linkedin";
+import Phone from "./commands/Phone";
 import Projects from "./commands/Projects";
+import Skills from "./commands/Skills";
 import Socials from "./commands/Socials";
 import Themes from "./commands/Themes";
+import Whatsapp from "./commands/Whatsapp";
+import Youtube from "./commands/Youtube";
 import { OutputContainer, UsageDiv } from "./styles/Output.styled";
 import { termContext } from "./Terminal";
 import { useContext } from "react";
@@ -39,15 +45,21 @@ const Output: React.FC<Props> = ({ index, cmd }) => {
           echo: <Echo />,
           education: <Education />,
           email: <Email />,
-          gui: <Gui />,
+          experience: <Experience />,
+          github: <Github />,
           help: <Help />,
           history: <History />,
+          linkedin: <Linkedin />,
+          phone: <Phone />,
           projects: <Projects />,
-          pwd: <GeneralOutput>/home/satnaing</GeneralOutput>,
+          pwd: <GeneralOutput>/home/fahim</GeneralOutput>,
+          skills: <Skills />,
           socials: <Socials />,
           themes: <Themes />,
           welcome: <Welcome />,
+          whatsapp: <Whatsapp />,
           whoami: <GeneralOutput>visitor</GeneralOutput>,
+          youtube: <Youtube />,
         }[cmd]
       }
     </OutputContainer>

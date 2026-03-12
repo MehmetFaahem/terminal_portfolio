@@ -53,7 +53,7 @@ export const checkRedirect = (
   currentCommand[1] === "go" && // first arg is 'go'
   currentCommand.length > 1 && // current command has arg
   currentCommand.length < 4 && // if num of arg is valid (not `projects go 1 sth`)
-  _.includes([1, 2, 3, 4], parseInt(currentCommand[2])); // arg last part is one of id
+  _.includes([1, 2, 3, 4, 5], parseInt(currentCommand[2])); // arg last part is one of id
 
 /**
  * Check current render makes redirect for theme
@@ -122,31 +122,52 @@ export const argTab = (
 
   // 5) if input is 'projects' or 'socials'
   else if (inputVal === "projects " || inputVal === "socials ") {
+    if (inputVal === "projects ") {
+      setHints(["live", "github"]);
+      return [];
+    }
     setInputVal(`${inputVal}go`);
     return [];
   }
 
-  // 6) if input is 'projects g' or 'socials g'
-  else if (inputVal === "projects g" || inputVal === "socials g") {
+  // 6) if input is 'projects g' or 'socials g' or 'projects l'
+  else if (
+    inputVal === "projects g" ||
+    inputVal === "socials g" ||
+    inputVal === "projects l"
+  ) {
+    if (inputVal === "projects g") {
+      setInputVal("projects github");
+      return [];
+    } else if (inputVal === "projects l") {
+      setInputVal("projects live");
+      return [];
+    }
     setInputVal(`${inputVal}o`);
     return [];
   }
 
   // 7) if input is 'socials go '
   else if (_.startsWith(inputVal, "socials go ")) {
-    ["1.Github", "2.Dev.to", "3.Facebook", "4.Instagram"].forEach(t => {
-      hintsCmds = [...hintsCmds, t];
-    });
+    ["1.GitHub", "2.LinkedIn", "3.YouTube", "4.WhatsApp", "5.Phone"].forEach(
+      t => {
+        hintsCmds = [...hintsCmds, t];
+      }
+    );
     return hintsCmds;
   }
 
-  // 8) if input is 'projects go '
-  else if (_.startsWith(inputVal, "projects go ")) {
+  // 8) if input is 'projects live ' or 'projects github '
+  else if (
+    _.startsWith(inputVal, "projects live ") ||
+    _.startsWith(inputVal, "projects github ")
+  ) {
     [
-      "1.Sat Naing's Blog",
-      "2.Haru Fashion",
-      "3.Haru API",
-      "4.AstroPaper Blog Theme",
+      "1.NeuroSync",
+      "2.AI Content Generator",
+      "3.Sohojatra",
+      "4.Admin Panel",
+      "5.E-Commerce Backend",
     ].forEach(t => {
       hintsCmds = [...hintsCmds, t];
     });
