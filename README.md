@@ -31,13 +31,13 @@ Currently, this website supports 6 themes. Type `themes` in the terminal for mor
 Clone the project
 
 ```bash
-git clone https://github.com/MehmetFaahem/terminal-portfolio.git
+git clone https://github.com/MehmetFaahem/terminal_portfolio.git
 ```
 
 Go to the project directory
 
 ```bash
-cd terminal-portfolio
+cd terminal_portfolio
 ```
 
 Install dependencies
